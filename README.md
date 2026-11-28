@@ -21,8 +21,12 @@ Use `./install.sh --build` to build without publishing. It needs `jq`.
 | --- | --- |
 | `src/theme.json` | Name, appearance and color roles |
 | `src/css/00-base.css` | Registered properties and shared keyframes |
+| `src/css/05-effort-vars.css` | Effort palette as `--odp-*` variables, read from the model button |
 | `src/css/10-new-thread.css` | New-thread screen: painting, title, subtitle pill, context strip |
 | `src/css/20-composer.css` | Composer everywhere: placeholder sweep, effort light ring, Full access |
+| `src/css/30-backdrop.css` | In-thread backdrop: blurred painting, effort aurora, pixel grid |
+| `src/css/40-sidebar.css` | Floating glass sidebar, thread row pills, effort ring on the open thread, footer dock |
+| `src/css/50-header-panels.css` | Header title pill, right-side details card |
 | `src/css/99-motion.css` | Turns animations off under macOS Reduce Motion |
 | `src/background.jpg` | Background image |
 

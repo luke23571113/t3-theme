@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Phase 2a: floating glass sidebar
+
+   The backdrop behind is already blurred (30-backdrop.css), so the panel is
+   a translucent fill + light edges, without backdrop-filter.
+   ========================================================================== */
+
+[data-slot="sidebar-inner"] {
+  margin: 8px !important;
+  width: calc(100% - 16px) !important;
+  height: calc(100% - 16px) !important;
+  border-radius: 22px !important;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(40, 46, 56, 0.58) 0%, rgba(26, 30, 37, 0.66) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 18px 50px -20px rgba(0, 0, 0, 0.6) !important;
+  animation: odp-panel-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes odp-panel-in {
+  from { opacity: 0; transform: translateX(-10px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Thread rows: rounded glass pills ---------- */
+[data-sidebar-row] {
+  border-radius: 14px !important;
+  transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease !important;
+}
+[data-sidebar-row]:hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transform: translateX(2px);
+}
+[data-sidebar-row]:active {
+  transform: translateX(2px) scale(0.985);
+}
+
+/* Open thread: brighter glass + the effort ring from the composer */
+[data-sidebar-row][aria-current="page"] {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+[data-sidebar-row][aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 2;
+  background: conic-gradient(from var(--odp-angle), var(--odp-stops));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: odp-spin var(--odp-ring-speed) linear infinite;
+}
+
+/* Running threads: a light scans across the row */
+[data-sidebar-row]:is([aria-label*=", Working"], [aria-label*=", Setting up"], [aria-label*=", Goal"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(100deg, transparent 30%, rgba(140, 200, 255, 0.16) 46%, rgba(255, 255, 255, 0.22) 50%, rgba(140, 200, 255, 0.16) 54%, transparent 70%);
+  background-size: 250% 100%;
+  animation: odp-sweep 2.2s linear infinite;
+}
+
+/* ---------- Footer: a small glass dock ---------- */
+[data-slot="sidebar-footer"] {
+  margin: 0 8px 8px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+[data-slot="sidebar-footer"] button {
+  border-radius: 10px !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease !important;
+}
+[data-slot="sidebar-footer"] button:hover {
+  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+[data-slot="sidebar-footer"] button:hover svg {
+  color: var(--odp-accent) !important;
+  filter: drop-shadow(0 0 6px var(--odp-accent));
+}
