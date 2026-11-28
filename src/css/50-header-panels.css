@@ -2,23 +2,18 @@
    Phase 2b: header title pill and right-side details card
    ========================================================================== */
 
-/* ---------- Header floats over the messages ----------
-   T3 lays the header out above the message list and fades the list's top
-   edge, so text never passes under it. Float the header over the column,
-   start the list's content one header-height down, and drop the fade, so
-   only the title pill is opaque and messages scroll visibly beneath it. */
-[data-chat-column] {
-  position: relative;
-}
+/* ---------- Transparent header, messages scroll under it ----------
+   The header keeps its normal place in the layout (popovers such as the
+   thread details card anchor to it). Only the message scroller slides up
+   one header-height underneath it, with matching top padding so the first
+   message isn't hidden, and without T3's top fade. The header sits above
+   the scroller so its buttons stay clickable. */
 [data-chat-header] {
-  position: absolute !important;
-  top: 0;
-  left: 0;
-  right: 0;
   z-index: 30;
   background: transparent !important;
 }
 [data-chat-column] .messages-timeline-scroll {
+  margin-top: calc(-1 * var(--chat-header-height, var(--workspace-topbar-height))) !important;
   padding-top: var(--chat-header-height, var(--workspace-topbar-height)) !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
