@@ -2,6 +2,33 @@
    Phase 2b: header title pill and right-side details card
    ========================================================================== */
 
+/* ---------- Header floats over the messages ----------
+   T3 lays the header out above the message list and fades the list's top
+   edge, so text never passes under it. Float the header over the column,
+   start the list's content one header-height down, and drop the fade, so
+   only the title pill is opaque and messages scroll visibly beneath it. */
+[data-chat-column] {
+  position: relative;
+}
+[data-chat-header] {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: transparent !important;
+}
+[data-chat-column] .messages-timeline-scroll {
+  padding-top: var(--chat-header-height, var(--workspace-topbar-height)) !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+/* The breadcrumb clips its overflow, which cut the pill's glow into a
+   rectangle. Let it spill. */
+[data-chat-header] nav {
+  overflow: visible !important;
+}
+
 /* Project / thread breadcrumb as a floating glass pill with a faint effort ring */
 [data-chat-header] nav > ol {
   position: relative;
