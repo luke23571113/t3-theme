@@ -70,7 +70,11 @@
   background-size: 3px 3px, 3px 3px, 3px 3px !important;
 }
 
-/* Let the backdrop show through */
+/* Let the backdrop show through.
+   ChatView wraps the chat column and right panel in its own bg-background
+   layer (no data hook), so clear any bg-background ancestor of those inside
+   the main area. */
+[data-slot="sidebar-inset"] .bg-background:is(:has([data-chat-column]), :has([data-thread-details-card])),
 [data-slot="sidebar-gap"],
 [data-slot="sidebar-container"],
 [data-chat-header],

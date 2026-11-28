@@ -16,8 +16,7 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     inset 0 0 0 1px rgba(255, 255, 255, 0.02),
-    0 18px 50px -20px rgba(0, 0, 0, 0.6) !important;
-  animation: odp-panel-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    0 18px 50px -20px rgba(0, 0, 0, 0.6);
 }
 
 @keyframes odp-panel-in {
@@ -39,24 +38,13 @@
   transform: translateX(2px) scale(0.985);
 }
 
-/* Open thread: brighter glass + the effort ring from the composer */
+/* Open thread: brighter glass with a faint effort-tinted edge
+   (the full effort ring sits on the whole sidebar, see 45-effort-frames.css) */
 [data-sidebar-row][aria-current="page"] {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04)) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-[data-sidebar-row][aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  pointer-events: none;
-  z-index: 2;
-  background: conic-gradient(from var(--odp-angle), var(--odp-stops));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: odp-spin var(--odp-ring-speed) linear infinite;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px color-mix(in srgb, var(--odp-accent) 30%, transparent);
 }
 
 /* Running threads: a light scans across the row */

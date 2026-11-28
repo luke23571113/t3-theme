@@ -25,7 +25,8 @@ Use `./install.sh --build` to build without publishing. It needs `jq`.
 | `src/css/10-new-thread.css` | New-thread screen: painting, title, subtitle pill, context strip |
 | `src/css/20-composer.css` | Composer everywhere: placeholder sweep, effort light ring, Full access |
 | `src/css/30-backdrop.css` | In-thread backdrop: blurred painting, effort aurora, pixel grid |
-| `src/css/40-sidebar.css` | Floating glass sidebar, thread row pills, effort ring on the open thread, footer dock |
+| `src/css/40-sidebar.css` | Floating glass sidebar, thread row pills, footer dock |
+| `src/css/45-effort-frames.css` | Effort ring + breathing glow on the sidebar, header pill and details card |
 | `src/css/50-header-panels.css` | Header title pill, right-side details card |
 | `src/css/99-motion.css` | Turns animations off under macOS Reduce Motion |
 | `src/background.jpg` | Background image |

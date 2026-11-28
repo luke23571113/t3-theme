@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Effort frames: the same spinning ring + breathing glow as the composer,
+   applied to the whole sidebar panel, the header title pill and the
+   right-side details card. Colours and speeds come from 05-effort-vars.css.
+   ========================================================================== */
+
+[data-slot="sidebar-inner"] {
+  position: relative;
+}
+
+[data-slot="sidebar-inner"]::after,
+[data-chat-header] nav > ol::after,
+[data-thread-details-card]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 5;
+  background: conic-gradient(from var(--odp-angle), var(--odp-stops));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: odp-spin var(--odp-ring-speed) linear infinite;
+}
+
+/* The sidebar is tall, so its ring turns a little slower to keep the same
+   apparent speed along the edge */
+[data-slot="sidebar-inner"]::after {
+  padding: 2px;
+  animation-duration: calc(var(--odp-ring-speed) * 1.6);
+}
+
+/* Entrance, then a breathing outer glow in the effort accent.
+   Kept here (not in 40/50) so one rule owns each element's animation list. */
+[data-slot="sidebar-inner"] {
+  animation:
+    odp-panel-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both,
+    odp-frame-glow var(--odp-glow-speed) ease-in-out 0.7s infinite;
+}
+[data-chat-header] nav > ol {
+  animation:
+    odp-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both,
+    odp-frame-glow var(--odp-glow-speed) ease-in-out 0.6s infinite;
+}
+[data-thread-details-card] {
+  animation:
+    odp-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both,
+    odp-frame-glow var(--odp-glow-speed) ease-in-out 0.7s infinite;
+}
+
+@keyframes odp-frame-glow {
+  0%, 100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 0 14px -4px color-mix(in srgb, var(--odp-accent) 45%, transparent),
+      0 0 40px -18px color-mix(in srgb, var(--odp-accent) 35%, transparent);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 0 26px -4px color-mix(in srgb, var(--odp-accent) 70%, transparent),
+      0 0 70px -16px color-mix(in srgb, var(--odp-accent) 50%, transparent);
+  }
+}
+
+/* Max / Ultra: glow cycles through the rainbow instead */
+:root:has([data-chat-provider-model-picker]:is([aria-label*="Max"], [aria-label*="Ultra"]):not([aria-label*="Ultrafast"])) :is([data-slot="sidebar-inner"], [data-chat-header] nav > ol, [data-thread-details-card]) {
+  animation:
+    odp-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both,
+    odp-hue-glow 3s linear 0.6s infinite alternate;
+}

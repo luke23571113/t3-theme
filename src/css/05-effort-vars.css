@@ -21,6 +21,7 @@
   --odp-aurora-b: rgba(120, 140, 160, 0.08);
   --odp-aurora-speed: 40s;
   --odp-ring-speed: 12s;
+  --odp-glow-speed: 6s;
 }
 
 :root:has([data-chat-provider-model-picker][aria-label*="Medium"]) {
@@ -30,6 +31,7 @@
   --odp-aurora-b: rgba(170, 190, 210, 0.10);
   --odp-aurora-speed: 28s;
   --odp-ring-speed: 6s;
+  --odp-glow-speed: 4s;
 }
 
 :root:has([data-chat-provider-model-picker][aria-label*="High"]) {
@@ -39,6 +41,7 @@
   --odp-aurora-b: rgba(79, 209, 255, 0.14);
   --odp-aurora-speed: 16s;
   --odp-ring-speed: 3.6s;
+  --odp-glow-speed: 2.6s;
 }
 
 :root:has([data-chat-provider-model-picker][aria-label*="Extra High" i]) {
@@ -48,6 +51,7 @@
   --odp-aurora-b: rgba(255, 95, 194, 0.15);
   --odp-aurora-speed: 10s;
   --odp-ring-speed: 2.4s;
+  --odp-glow-speed: 1.8s;
 }
 
 :root:has([data-chat-provider-model-picker]:is([aria-label*="Max"], [aria-label*="Ultra"]):not([aria-label*="Ultrafast"])) {
@@ -57,6 +61,7 @@
   --odp-aurora-b: rgba(77, 201, 255, 0.20);
   --odp-aurora-speed: 7s;
   --odp-ring-speed: 2.6s;
+  --odp-glow-speed: 3s;
 }
 
 @keyframes odp-hue {
