@@ -11,6 +11,16 @@
   [data-slot="composer-host"],
   [data-slot="composer-host"]::after,
   [data-slot="composer-host"] *,
+  [data-slot="sidebar-inner"],
+  [data-slot="sidebar-inner"]::after,
+  [data-thread-details-card],
+  [data-thread-details-card]::after,
+  [data-timeline-row-kind],
+  [data-scroll-to-end]::after,
+  [data-chat-composer-stack]::before,
+  [aria-label="Stop generation"],
+  [data-effort-row],
+  [data-slot$="-popup"],
   [aria-label^="Permissions:"],
   [aria-label^="Permissions:"] * {
     animation: none !important;

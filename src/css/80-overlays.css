@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Phase 5: menus, popovers, dialogs, tooltips and small details
+   ========================================================================== */
+
+/* ---------- Floating surfaces: frosted glass that springs open ---------- */
+:is(
+  [data-slot="menu-popup"],
+  [data-slot="popover-popup"],
+  [data-slot="select-popup"],
+  [data-slot="combobox-popup"],
+  [data-slot="autocomplete-popup"],
+  [data-slot="preview-card-popup"],
+  [data-slot="dialog-popup"],
+  [data-slot="alert-dialog-popup"],
+  [data-slot="command-dialog-popup"],
+  [data-slot="sheet-popup"],
+  [data-slot="toast-popup"]
+) {
+  background: linear-gradient(180deg, rgba(36, 41, 50, 0.78), rgba(24, 28, 34, 0.84)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 0 0 1px color-mix(in srgb, var(--odp-accent) 12%, transparent),
+    0 24px 60px -20px rgba(0, 0, 0, 0.7) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+
+/* Menus and popovers pop from where they're anchored */
+:is(
+  [data-slot="menu-popup"],
+  [data-slot="popover-popup"],
+  [data-slot="select-popup"],
+  [data-slot="combobox-popup"],
+  [data-slot="autocomplete-popup"],
+  [data-slot="preview-card-popup"]
+) {
+  transform-origin: var(--transform-origin, top center);
+  animation: odp-pop-in 0.24s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+/* Dialogs rise and sharpen */
+:is([data-slot="dialog-popup"], [data-slot="alert-dialog-popup"], [data-slot="command-dialog-popup"]) {
+  border-radius: 22px !important;
+  animation: odp-dialog-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes odp-pop-in {
+  from { opacity: 0; transform: scale(0.94); filter: blur(4px); }
+  to   { opacity: 1; transform: none;        filter: none; }
+}
+@keyframes odp-dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); filter: blur(6px); }
+  to   { opacity: 1; transform: none;                         filter: none; }
+}
+
+/* Menu rows: rounded highlight with a slide */
+:is([data-slot="menu-popup"], [data-slot="select-popup"], [data-slot="combobox-popup"]) [role^="menuitem"],
+:is([data-slot="menu-popup"], [data-slot="select-popup"], [data-slot="combobox-popup"]) [role="option"] {
+  border-radius: 10px !important;
+  transition: background-color 0.15s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+:is([data-slot="menu-popup"], [data-slot="select-popup"], [data-slot="combobox-popup"]) :is([role^="menuitem"], [role="option"]):is(:hover, [data-highlighted]) {
+  background-color: color-mix(in srgb, var(--odp-accent) 14%, rgba(255, 255, 255, 0.06)) !important;
+  transform: translateX(2px);
+}
+
+/* Tooltips: small glass chips */
+[data-slot="tooltip-popup"] {
+  background: rgba(30, 34, 42, 0.86) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 10px !important;
+  color: #eef1f4 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 10px 30px -12px rgba(0, 0, 0, 0.6) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  transform-origin: var(--transform-origin, center);
+  animation: odp-pop-in 0.18s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+/* ---------- Buttons: a soft press ---------- */
+[data-slot="button"] {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity !important;
+  transition-duration: 0.2s !important;
+}
+[data-slot="button"]:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ---------- Switches glow in the effort colour when on ---------- */
+[data-slot="switch"][data-checked] {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--odp-accent) 70%, #1a1d23), var(--odp-accent)) !important;
+  box-shadow: 0 0 12px -2px color-mix(in srgb, var(--odp-accent) 60%, transparent) !important;
+}
+
+/* ---------- Scrollbars: thin glass ---------- */
+[data-slot="scroll-area-thumb"] {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  transition: background 0.2s ease !important;
+}
+[data-slot="scroll-area-thumb"]:hover {
+  background: color-mix(in srgb, var(--odp-accent) 55%, rgba(255, 255, 255, 0.2)) !important;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--odp-accent) 50%, rgba(255, 255, 255, 0.2));
+  background-clip: padding-box;
+}
+
+/* ---------- Settings page sits on the backdrop too ---------- */
+[data-settings-page-scroll] {
+  background: radial-gradient(ellipse 60% 140% at 50% 50%, rgba(12, 14, 18, 0.62), rgba(12, 14, 18, 0.42) 55%, rgba(12, 14, 18, 0.15) 88%) !important;
+}
+[data-slot="sidebar-inset"] .bg-background:has([data-settings-page-scroll]) {
+  background-color: transparent !important;
+}

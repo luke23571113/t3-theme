@@ -79,6 +79,9 @@ Ask your agent to change anything: "make the sidebar glow subtler", "swap the ba
 | `src/css/40-sidebar.css` | Floating glass sidebar, thread row pills, footer dock |
 | `src/css/45-effort-frames.css` | Effort ring and breathing glow on the sidebar, header pill and details card |
 | `src/css/50-header-panels.css` | Header title pill, right-side details card |
+| `src/css/60-messages.css` | Message bubbles, reply headings and links, code blocks, scroll-to-end pill |
+| `src/css/70-composer-plus.css` | Input box glass in threads, focus ring, send orb, effort spillover, picker colors |
+| `src/css/80-overlays.css` | Glass menus, popovers, dialogs, tooltips; buttons, switches, scrollbars, settings |
 | `src/css/99-motion.css` | Turns animations off when the system's Reduce Motion is on |
 
 The CSS files are joined in filename order. `./install.sh --build` builds `dist/` without
