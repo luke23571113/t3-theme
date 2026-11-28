@@ -1,32 +1,21 @@
 /* ==========================================================================
    Composer everywhere (new thread AND inside threads)
+
+   Reasoning level is read from the model button's aria-label
+   ("Opus 5.5, Medium" etc). Each level gets:
+     - a full gradient ring around the box, spinning faster as effort rises
+     - a breathing outer glow, brighter and quicker as effort rises
+     - a matching placeholder colour + sweep
+   Rule order matters: "High" also matches "Extra High", so Extra High
+   comes after High; Max/Ultra has higher specificity and wins over both.
    ========================================================================== */
 
-/* Glass edge highlight */
 [data-slot="composer-host"] {
   --chat-composer-outline: rgba(255, 255, 255, 0.16) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transition: box-shadow 0.4s ease;
 }
 
-/* ---------- Placeholder: readable, with a light sweeping across it ---------- */
-[data-slot="composer-host"] [contenteditable] ~ div:not([contenteditable]) {
-  color: transparent !important;
-  background-image: linear-gradient(90deg, #a9b5c0 0%, #a9b5c0 40%, #ffffff 50%, #a9b5c0 60%, #a9b5c0 100%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: odp-sweep 2.8s linear infinite;
-}
-[data-slot="composer-host"] [contenteditable] ~ div:not([contenteditable]) * {
-  color: inherit !important;
-}
-
-/* ---------- Light ring traced around the input box ----------
-   The host's ::after normally draws a 1px outline. We turn it into a ring:
-   a conic gradient masked down to a thin border, with its angle spinning.
-   The number and colour of lights follow the reasoning level, read from the
-   model button's aria-label ("Opus 5.5, Medium" etc). */
+/* ---------- Ring (host ::after, masked down to a border) ---------- */
 [data-slot="composer-host"]::after {
   content: "" !important;
   position: absolute !important;
@@ -37,45 +26,46 @@
   pointer-events: none;
   z-index: 1;
   box-shadow: none !important;
-  --odp-base: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14));
-  /* Default (Low / no level): one faint, slow light */
-  background:
-    conic-gradient(from var(--odp-angle), transparent 0deg 300deg, rgba(255, 255, 255, 0) 300deg, rgba(255, 255, 255, 0.45) 356deg, transparent 360deg),
-    var(--odp-base);
+  /* Low / no level: quiet silver ring */
+  background: conic-gradient(from var(--odp-angle),
+    rgba(255, 255, 255, 0.10), rgba(220, 228, 236, 0.45), rgba(255, 255, 255, 0.10),
+    rgba(180, 196, 210, 0.30), rgba(255, 255, 255, 0.10));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: odp-spin 9s linear infinite;
+  animation: odp-spin 12s linear infinite;
 }
 
-/* Medium: a single white light */
+/* Medium: silver → white → ice, steady and bright */
 [data-slot="composer-host"]:has([data-chat-provider-model-picker][aria-label*="Medium"])::after {
-  background:
-    conic-gradient(from var(--odp-angle), transparent 0deg 290deg, rgba(255, 255, 255, 0) 290deg, rgba(255, 255, 255, 0.95) 356deg, transparent 360deg),
-    var(--odp-base);
-  animation-duration: 5s;
-}
-
-/* High: three blue lights */
-[data-slot="composer-host"]:has([data-chat-provider-model-picker][aria-label*="High"])::after {
-  background:
-    repeating-conic-gradient(from var(--odp-angle), transparent 0deg 78deg, rgba(97, 175, 239, 0) 78deg, #8cc8ff 117deg, transparent 120deg),
-    var(--odp-base);
+  background: conic-gradient(from var(--odp-angle),
+    #8e9aa6, #ffffff, #cfe3f5, #8e9aa6, #e9eef3, #ffffff, #8e9aa6);
   animation-duration: 6s;
 }
-[data-slot="composer-host"]:has([data-chat-provider-model-picker][aria-label*="High"]) {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 26px -12px rgba(97, 175, 239, 0.55);
+[data-slot="composer-host"]:has([data-chat-provider-model-picker][aria-label*="Medium"]) {
+  animation: odp-glow-white 4s ease-in-out infinite;
 }
 
-/* Extra High: five purple lights */
+/* High: deep blue → cyan → ice, faster, stronger glow */
+[data-slot="composer-host"]:has([data-chat-provider-model-picker][aria-label*="High"])::after {
+  padding: 1.75px;
+  background: conic-gradient(from var(--odp-angle),
+    #1f5fbf, #61afef, #b8e4ff, #2f7ae0, #4fd1ff, #e6f6ff, #1f5fbf);
+  animation-duration: 3.6s;
+}
+[data-slot="composer-host"]:has([data-chat-provider-model-picker][aria-label*="High"]) {
+  animation: odp-glow-blue 2.6s ease-in-out infinite;
+}
+
+/* Extra High: indigo → violet → magenta, fast, intense */
 [data-slot="composer-host"]:has([data-chat-provider-model-picker][aria-label*="Extra High" i])::after {
-  background:
-    repeating-conic-gradient(from var(--odp-angle), transparent 0deg 44deg, rgba(198, 120, 221, 0) 44deg, #e0b0ff 70deg, transparent 72deg),
-    var(--odp-base);
-  animation-duration: 7s;
+  padding: 2px;
+  background: conic-gradient(from var(--odp-angle),
+    #5b3bd6, #c678dd, #ff8bd8, #8a5cff, #e0b0ff, #ff5fc2, #5b3bd6);
+  animation-duration: 2.4s;
 }
 [data-slot="composer-host"]:has([data-chat-provider-model-picker][aria-label*="Extra High" i]) {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 30px -12px rgba(198, 120, 221, 0.6);
+  animation: odp-glow-purple 1.8s ease-in-out infinite;
 }
 
 /* Max / Ultra / Ultrathink: continuous spinning RGB strip + colour-cycling glow */
@@ -86,6 +76,51 @@
 }
 [data-slot="composer-host"]:has([data-chat-provider-model-picker]:is([aria-label*="Max"], [aria-label*="Ultra"]):not([aria-label*="Ultrafast"])) {
   animation: odp-hue-glow 3s linear infinite alternate;
+}
+
+@keyframes odp-glow-white {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 14px -6px rgba(235, 242, 250, 0.35); }
+  50%      { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 26px -6px rgba(235, 242, 250, 0.6); }
+}
+@keyframes odp-glow-blue {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 18px -6px rgba(97, 175, 239, 0.5),  0 0 50px -20px rgba(79, 209, 255, 0.3); }
+  50%      { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 30px -4px rgba(97, 175, 239, 0.75), 0 0 70px -16px rgba(79, 209, 255, 0.5); }
+}
+@keyframes odp-glow-purple {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 20px -4px rgba(198, 120, 221, 0.6),  0 0 60px -16px rgba(255, 95, 194, 0.35); }
+  50%      { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 34px -2px rgba(198, 120, 221, 0.85), 0 0 90px -14px rgba(255, 95, 194, 0.55); }
+}
+
+/* ---------- Placeholder: colour + sweep follow the level ----------
+   The placeholder div is the sibling of the editor's wrapper (which holds
+   .composer-tiptap), not of the contenteditable itself. */
+[data-slot="composer-host"] :has(> .composer-tiptap) ~ div {
+  color: transparent !important;
+  background-image: linear-gradient(90deg, #b4c0ca 0%, #b4c0ca 38%, #ffffff 50%, #b4c0ca 62%, #b4c0ca 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: odp-sweep 3.2s linear infinite;
+}
+[data-slot="composer-host"] :has(> .composer-tiptap) ~ div * {
+  color: inherit !important;
+}
+[data-slot="composer-host"]:has([data-chat-provider-model-picker][aria-label*="Medium"]) :has(> .composer-tiptap) ~ div {
+  background-image: linear-gradient(90deg, #d4dce4 0%, #d4dce4 38%, #ffffff 50%, #d4dce4 62%, #d4dce4 100%);
+  animation-duration: 2.8s;
+}
+[data-slot="composer-host"]:has([data-chat-provider-model-picker][aria-label*="High"]) :has(> .composer-tiptap) ~ div {
+  background-image: linear-gradient(90deg, #8cc8ff 0%, #8cc8ff 38%, #ecf8ff 50%, #8cc8ff 62%, #8cc8ff 100%);
+  animation-duration: 2.2s;
+}
+[data-slot="composer-host"]:has([data-chat-provider-model-picker][aria-label*="Extra High" i]) :has(> .composer-tiptap) ~ div {
+  background-image: linear-gradient(90deg, #e0b0ff 0%, #e0b0ff 38%, #fff0fb 50%, #e0b0ff 62%, #e0b0ff 100%);
+  animation-duration: 1.7s;
+}
+[data-slot="composer-host"]:has([data-chat-provider-model-picker]:is([aria-label*="Max"], [aria-label*="Ultra"]):not([aria-label*="Ultrafast"])) :has(> .composer-tiptap) ~ div {
+  background-image: linear-gradient(90deg, #ff4d6d, #ffb84d, #f9f871, #4dff9e, #4dc9ff, #8a7dff, #ff4dd8, #ff4d6d);
+  background-size: 200% 100%;
+  animation: odp-rainbow-text 2s linear infinite;
 }
 
 /* ---------- Effort label colours ---------- */
