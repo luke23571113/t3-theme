@@ -1,0 +1,12 @@
+/* Respect macOS "Reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  [data-workspace-area="conversation"]::after,
+  [data-workspace-area="composer"] :is(h1, h1 *, p, [data-slot="composer-shell"]),
+  [data-slot="composer-host"],
+  [data-slot="composer-host"]::after,
+  [data-slot="composer-host"] *,
+  [aria-label^="Permissions:"],
+  [aria-label^="Permissions:"] * {
+    animation: none !important;
+  }
+}

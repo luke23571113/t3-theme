@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Shared pieces: registered properties, keyframes
+   ========================================================================== */
+
+@property --odp-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes odp-spin {
+  to { --odp-angle: 360deg; }
+}
+
+@keyframes odp-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Text sweep: a bright band passes over muted text */
+@keyframes odp-sweep {
+  from { background-position: 150% 0; }
+  to   { background-position: -50% 0; }
+}
+
+@keyframes odp-hue-glow {
+  0%   { box-shadow: 0 0 22px -6px rgba(255, 77, 109, 0.55), 0 0 60px -20px rgba(255, 77, 109, 0.35); }
+  25%  { box-shadow: 0 0 22px -6px rgba(255, 210, 77, 0.55), 0 0 60px -20px rgba(255, 210, 77, 0.35); }
+  50%  { box-shadow: 0 0 22px -6px rgba(77, 255, 158, 0.55), 0 0 60px -20px rgba(77, 255, 158, 0.35); }
+  75%  { box-shadow: 0 0 22px -6px rgba(77, 201, 255, 0.55), 0 0 60px -20px rgba(77, 201, 255, 0.35); }
+  100% { box-shadow: 0 0 22px -6px rgba(255, 77, 216, 0.55), 0 0 60px -20px rgba(255, 77, 216, 0.35); }
+}
+
+@keyframes odp-amber-pulse {
+  0%, 100% { border-color: rgba(229, 192, 123, 0.35); box-shadow: 0 0 0 0 rgba(229, 192, 123, 0); }
+  50%      { border-color: rgba(229, 192, 123, 0.85); box-shadow: 0 0 14px -2px rgba(229, 192, 123, 0.45); }
+}
+
+@keyframes odp-icon-throb {
+  0%, 100% { transform: scale(1);    opacity: 0.85; }
+  50%      { transform: scale(1.14); opacity: 1; }
+}
