@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Effort palette as app-wide variables.
+   The current thread's reasoning level is read from the model button's
+   aria-label anywhere on the page. Everything else (aurora, sidebar ring,
+   header ring) reads these variables instead of repeating the selectors.
+
+   --odp-stops        colour stops for spinning conic rings (no angle; the
+                      angle is added where the gradient is used)
+   --odp-accent       a single accent colour for text/icons/glows
+   --odp-aurora-a/b   aurora blob colours behind threads
+   --odp-aurora-speed aurora drift period
+   --odp-ring-speed   ring spin period
+
+   Order matters: "High" also matches "Extra High"; Max/Ultra is most specific.
+   ========================================================================== */
+
+:root {
+  --odp-stops: rgba(255, 255, 255, 0.10), rgba(220, 228, 236, 0.45), rgba(255, 255, 255, 0.10), rgba(180, 196, 210, 0.30), rgba(255, 255, 255, 0.10);
+  --odp-accent: #c9d4de;
+  --odp-aurora-a: rgba(150, 170, 190, 0.10);
+  --odp-aurora-b: rgba(120, 140, 160, 0.08);
+  --odp-aurora-speed: 40s;
+  --odp-ring-speed: 12s;
+}
+
+:root:has([data-chat-provider-model-picker][aria-label*="Medium"]) {
+  --odp-stops: #8e9aa6, #ffffff, #cfe3f5, #8e9aa6, #e9eef3, #ffffff, #8e9aa6;
+  --odp-accent: #f2f4f8;
+  --odp-aurora-a: rgba(225, 233, 242, 0.13);
+  --odp-aurora-b: rgba(170, 190, 210, 0.10);
+  --odp-aurora-speed: 28s;
+  --odp-ring-speed: 6s;
+}
+
+:root:has([data-chat-provider-model-picker][aria-label*="High"]) {
+  --odp-stops: #1f5fbf, #61afef, #b8e4ff, #2f7ae0, #4fd1ff, #e6f6ff, #1f5fbf;
+  --odp-accent: #8cc8ff;
+  --odp-aurora-a: rgba(97, 175, 239, 0.22);
+  --odp-aurora-b: rgba(79, 209, 255, 0.14);
+  --odp-aurora-speed: 16s;
+  --odp-ring-speed: 3.6s;
+}
+
+:root:has([data-chat-provider-model-picker][aria-label*="Extra High" i]) {
+  --odp-stops: #5b3bd6, #c678dd, #ff8bd8, #8a5cff, #e0b0ff, #ff5fc2, #5b3bd6;
+  --odp-accent: #e0b0ff;
+  --odp-aurora-a: rgba(198, 120, 221, 0.24);
+  --odp-aurora-b: rgba(255, 95, 194, 0.15);
+  --odp-aurora-speed: 10s;
+  --odp-ring-speed: 2.4s;
+}
+
+:root:has([data-chat-provider-model-picker]:is([aria-label*="Max"], [aria-label*="Ultra"]):not([aria-label*="Ultrafast"])) {
+  --odp-stops: #ff4d6d, #ffb84d, #f9f871, #4dff9e, #4dc9ff, #8a7dff, #ff4dd8, #ff4d6d;
+  --odp-accent: #ffc6ef;
+  --odp-aurora-a: rgba(255, 77, 109, 0.20);
+  --odp-aurora-b: rgba(77, 201, 255, 0.20);
+  --odp-aurora-speed: 7s;
+  --odp-ring-speed: 2.6s;
+}
+
+@keyframes odp-hue {
+  to { filter: hue-rotate(360deg); }
+}

@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Phase 1: app-wide backdrop (inside threads)
+
+   Layers, back to front, all inside the sidebar wrapper's stacking context:
+     wrapper::before  the painting, blurred and dimmed (static, cheap)
+     wrapper::after   effort-coloured aurora blobs drifting (transform only)
+     sidebar-inset    a fine pixel grid over the main area
+   Surfaces above (header, chat area, timeline) are made transparent so the
+   backdrop shows through. The new-thread screen keeps its sharp painting
+   (10-new-thread.css is more specific).
+
+   Because the backdrop is pre-blurred, glass panels on top only need a
+   translucent fill; they skip backdrop-filter, which would re-blur every
+   aurora frame.
+   ========================================================================== */
+
+[data-slot="sidebar-wrapper"] {
+  isolation: isolate;
+  background: #14171c !important;
+}
+
+[data-slot="sidebar-wrapper"]::before {
+  content: "";
+  position: fixed;
+  inset: -80px;
+  z-index: -2;
+  pointer-events: none;
+  background: var(--theme-background-image) center / cover no-repeat;
+  filter: blur(30px) brightness(0.4) saturate(0.9);
+}
+
+[data-slot="sidebar-wrapper"]::after {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 36% at 28% 30%, var(--odp-aurora-a), transparent 70%),
+    radial-gradient(36% 32% at 76% 68%, var(--odp-aurora-b), transparent 70%),
+    radial-gradient(26% 24% at 62% 22%, var(--odp-aurora-a), transparent 70%),
+    radial-gradient(30% 26% at 18% 82%, var(--odp-aurora-b), transparent 70%);
+  mix-blend-mode: screen;
+  animation: odp-aurora var(--odp-aurora-speed) ease-in-out infinite alternate;
+  transition: background 1.2s ease;
+}
+
+/* Max/Ultra: the aurora also cycles through hues */
+:root:has([data-chat-provider-model-picker]:is([aria-label*="Max"], [aria-label*="Ultra"]):not([aria-label*="Ultrafast"])) [data-slot="sidebar-wrapper"]::after {
+  animation:
+    odp-aurora var(--odp-aurora-speed) ease-in-out infinite alternate,
+    odp-hue 12s linear infinite;
+}
+
+@keyframes odp-aurora {
+  0%   { transform: translate3d(-6%, -3%, 0) rotate(0deg)  scale(1); }
+  33%  { transform: translate3d(5%, 4%, 0)   rotate(8deg)  scale(1.12); }
+  66%  { transform: translate3d(-3%, 6%, 0)  rotate(-6deg) scale(0.95); }
+  100% { transform: translate3d(7%, -4%, 0)  rotate(4deg)  scale(1.08); }
+}
+
+/* Pixel grid over the main area: a fine dark mesh + tiny bright dots,
+   giving the blurred painting a low-res, digital texture */
+[data-slot="sidebar-inset"] {
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.045) 0.6px, transparent 0.8px),
+    linear-gradient(rgba(0, 0, 0, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.22) 1px, transparent 1px) !important;
+  background-size: 3px 3px, 3px 3px, 3px 3px !important;
+}
+
+/* Let the backdrop show through */
+[data-slot="sidebar-gap"],
+[data-slot="sidebar-container"],
+[data-chat-header],
+[data-workspace-area="conversation"],
+.messages-timeline-scroll {
+  background-color: transparent !important;
+}

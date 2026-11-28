@@ -1,6 +1,12 @@
 /* Respect macOS "Reduce motion" */
 @media (prefers-reduced-motion: reduce) {
   [data-workspace-area="conversation"]::after,
+  [data-slot="sidebar-wrapper"]::after,
+  [data-sidebar-row],
+  [data-sidebar-row]::before,
+  [data-sidebar-row]::after,
+  [data-chat-header] nav > ol,
+  [data-chat-header] nav > ol::after,
   [data-workspace-area="composer"] :is(h1, h1 *, p, [data-slot="composer-shell"]),
   [data-slot="composer-host"],
   [data-slot="composer-host"]::after,
