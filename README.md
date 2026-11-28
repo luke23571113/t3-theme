@@ -11,7 +11,7 @@ What you get:
 - **Effort-reactive UI:** the input box, sidebar, header and side card wear a spinning light
   ring and a breathing glow that follow the model's reasoning level. The higher the effort,
   the faster and brighter it gets.
-- **Inside threads:** the blurred painting, a fine pixel texture, and soft aurora light in
+- **Inside threads:** the painting, lightly blurred, with a soft dark wash behind the text and aurora light in
   the effort color drifting behind the chat.
 - **Glass layout:** a floating rounded sidebar, pill-shaped thread rows that lift on hover, a
   scanning light on running threads, and a glass header and dock.
@@ -75,7 +75,7 @@ Ask your agent to change anything: "make the sidebar glow subtler", "swap the ba
 | `src/css/05-effort-vars.css` | Effort palette as `--odp-*` variables, read from the model button |
 | `src/css/10-new-thread.css` | New-thread screen: painting, title, subtitle pill, context strip |
 | `src/css/20-composer.css` | Input box everywhere: effort ring, placeholder sweep, Full access |
-| `src/css/30-backdrop.css` | In-thread backdrop: blurred painting, effort aurora, pixel grid |
+| `src/css/30-backdrop.css` | In-thread backdrop: lightly blurred painting, effort aurora, reading wash |
 | `src/css/40-sidebar.css` | Floating glass sidebar, thread row pills, footer dock |
 | `src/css/45-effort-frames.css` | Effort ring and breathing glow on the sidebar, header pill and details card |
 | `src/css/50-header-panels.css` | Header title pill, right-side details card |
