@@ -1,58 +1,104 @@
-# T3 Code theme: One Dark Pro + Painting
+# Monk by the Sea: a T3 Code theme
 
-A custom [T3 Code](https://github.com/pingdotgg/t3code) environment theme: One Dark Pro colors
-with a blue accent, a painting behind the new-thread screen (Caspar David Friedrich's
-*The Monk by the Sea*, public domain), liquid-glass controls, and a light ring around
-the composer that changes with the reasoning level.
+A liquid-glass theme for [T3 Code](https://github.com/pingdotgg/t3code), built on One Dark Pro
+colors with a blue accent. Caspar David Friedrich's *The Monk by the Sea* (1808–10, public
+domain) fills the new-thread screen, and a blurred copy runs behind every thread.
 
-## Install / update
+What you get:
+
+- **New-thread screen:** the painting, a large serif title that flashes in and shimmers, and
+  glass pills for the project and permission controls.
+- **Effort-reactive UI:** the input box, sidebar, header and side card wear a spinning light
+  ring and a breathing glow that follow the model's reasoning level. The higher the effort,
+  the faster and brighter it gets.
+- **Inside threads:** the blurred painting, a fine pixel texture, and soft aurora light in
+  the effort color drifting behind the chat.
+- **Glass layout:** a floating rounded sidebar, pill-shaped thread rows that lift on hover, a
+  scanning light on running threads, and a glass header and dock.
+
+| Effort | Ring and glow |
+| --- | --- |
+| Low / none | quiet silver ring |
+| Medium | silver to white ring, soft white glow |
+| High | blue to cyan ring, stronger blue glow |
+| Extra High | violet to magenta ring, fast purple glow |
+| Max / Ultra | spinning RGB ring, rainbow glow and text |
+
+## Install
+
+You need the T3 Code desktop app or web app on macOS or Linux, with `git` and `jq` installed.
+
+**Easiest:** start a new thread in T3 Code with **Full access** turned on, and paste:
+
+> Install the T3 Code theme from https://github.com/luke23571113/t3-theme. Clone it to
+> ~/t3-theme (or pull if it's already there), read its README, then run ./install.sh.
+> Tell me when it's done so I can reload with Cmd+R.
+
+Then reload T3 Code (Cmd+R, or Ctrl+R on Linux). The theme comes in dark mode.
+
+**By hand:**
 
 ```bash
-./install.sh
+git clone https://github.com/luke23571113/t3-theme.git ~/t3-theme
+cd ~/t3-theme && ./install.sh
 ```
 
-The script builds `dist/` from `src/`, copies the theme JSON and background image into
-`~/.t3/userdata/themes/` (temp file + rename), and runs `t3 theme set one-dark-pro-painting`.
-Use `./install.sh --build` to build without publishing. It needs `jq`.
+`install.sh` copies the theme and background image into `~/.t3/userdata/themes/`, then runs
+`t3 theme set one-dark-pro-painting` to switch T3 Code to it. If the `t3` command isn't on
+your `PATH`, pick **One Dark Pro + Painting** in **Settings → Appearance** instead.
 
-## Layout
+## Update
+
+Ask your agent to "pull ~/t3-theme and run ./install.sh again", or run:
+
+```bash
+cd ~/t3-theme && git pull && ./install.sh
+```
+
+## Uninstall
+
+```bash
+t3 theme set t3-code
+rm ~/.t3/userdata/themes/one-dark-pro-painting.*
+```
+
+## Customize
+
+Ask your agent to change anything: "make the sidebar glow subtler", "swap the background for
+~/Pictures/wallpaper.jpg". The files it will edit:
 
 | Path | What |
 | --- | --- |
 | `src/theme.json` | Name, appearance and color roles |
+| `src/background.jpg` | Background image (JPEG, PNG or WebP up to 16 MB) |
 | `src/css/00-base.css` | Registered properties and shared keyframes |
 | `src/css/05-effort-vars.css` | Effort palette as `--odp-*` variables, read from the model button |
 | `src/css/10-new-thread.css` | New-thread screen: painting, title, subtitle pill, context strip |
-| `src/css/20-composer.css` | Composer everywhere: placeholder sweep, effort light ring, Full access |
+| `src/css/20-composer.css` | Input box everywhere: effort ring, placeholder sweep, Full access |
 | `src/css/30-backdrop.css` | In-thread backdrop: blurred painting, effort aurora, pixel grid |
 | `src/css/40-sidebar.css` | Floating glass sidebar, thread row pills, footer dock |
-| `src/css/45-effort-frames.css` | Effort ring + breathing glow on the sidebar, header pill and details card |
+| `src/css/45-effort-frames.css` | Effort ring and breathing glow on the sidebar, header pill and details card |
 | `src/css/50-header-panels.css` | Header title pill, right-side details card |
-| `src/css/99-motion.css` | Turns animations off under macOS Reduce Motion |
-| `src/background.jpg` | Background image |
+| `src/css/99-motion.css` | Turns animations off when the system's Reduce Motion is on |
 
-CSS files are joined in filename order.
+The CSS files are joined in filename order. `./install.sh --build` builds `dist/` without
+installing. Each install writes to a temp file and renames it into place, so T3 Code never
+reads a half-written theme.
 
-## Composer light ring
+## Notes for agents and tinkerers
 
-Picked from the model button's `aria-label`, which ends with the reasoning level:
+- **Limits:** theme CSS can't run JavaScript, load files or add elements. See T3 Code's
+  [appearance docs](https://github.com/pingdotgg/t3code/blob/main/docs/user/appearance.md).
+- **Effort detection:** effects read the reasoning level from the model button's
+  `aria-label` (e.g. "Opus 5.5, High"). This needs T3 Code in English.
+- **Fragile selectors:** most rules use T3 Code's stable `data-*` hooks. These lean on
+  markup that can change between releases:
+  - the new-thread title (`[data-chat-composer-stack] > div … h1`)
+  - the placeholder (`:has(> .composer-tiptap) ~ div` inside the input box)
+  - the chat wrapper (`.bg-background:has([data-chat-column])`)
+  - English `aria-label` text for the effort level and `Permissions: Full access`
 
-| Level | Ring |
-| --- | --- |
-| Low / none | one faint white light |
-| Medium | one white light |
-| High | three blue lights |
-| Extra High | five purple lights |
-| Max / Ultra / Ultrathink | spinning RGB strip with a color-cycling glow |
-
-## Fragile selectors
-
-The guide's stable hooks are `data-slot`, `data-workspace-area` and the other `data-*`
-attributes. Some rules also lean on markup that can change between T3 Code releases:
-
-- the new-thread title (`[data-chat-composer-stack] > div … h1`)
-- the placeholder (`[contenteditable] ~ div` inside the composer)
-- English `aria-label` text for effort level and `Permissions: Full access`
-
-If an update breaks one of these, check the T3 Code source for the release you're on.
-Written against T3 Code v0.1.13.
+  If an update breaks one, compare against the T3 Code source for your version. Written
+  against T3 Code v0.1.13.
+- **Performance:** the backdrop is blurred once and stays still. Glass panels use plain
+  transparency over it, not live blur, and only the aurora and the rings move.
