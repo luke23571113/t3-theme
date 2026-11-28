@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Phase 4: input box everywhere (on top of 20-composer.css)
+   ========================================================================== */
+
+/* Frosted glass inside threads too. Denser than the new-thread screen so
+   messages scrolling underneath stay out of the way.
+   (10-new-thread.css sets a lighter mix for the empty screen.) */
+[data-slot="composer-shell"] {
+  --glass-opacity: 62% !important;
+  --glass-blur: 22px !important;
+  --glass-saturation: 1.4 !important;
+}
+
+/* Typing: the ring thickens and brightens */
+[data-slot="composer-host"]:focus-within::after {
+  padding: 2px;
+  filter: brightness(1.3) saturate(1.2);
+}
+
+/* Caret and selection in the effort colour, everywhere */
+.composer-tiptap,
+[data-slot="input"],
+textarea {
+  caret-color: var(--odp-accent);
+}
+::selection {
+  background: color-mix(in srgb, var(--odp-accent) 32%, transparent);
+}
+
+/* ---------- Send button: a glowing orb in the effort colour ---------- */
+[data-slot="composer-host"] button[type="submit"] {
+  border-radius: 999px !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, box-shadow 0.3s ease !important;
+}
+[data-slot="composer-host"] button[type="submit"]:disabled {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+/* Ready to send: lit orb that pulses */
+[data-slot="composer-host"] button[type="submit"]:not(:disabled) {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, var(--odp-accent) 55%, color-mix(in srgb, var(--odp-accent) 60%, #1a1d23) 100%) !important;
+  color: #14171c !important;
+  border: 0 !important;
+  animation: odp-orb-pulse var(--odp-glow-speed) ease-in-out infinite;
+}
+[data-slot="composer-host"] button[type="submit"]:not(:disabled) svg {
+  color: #14171c !important;
+}
+[data-slot="composer-host"] button[type="submit"]:not(:disabled):hover {
+  transform: scale(1.08);
+}
+[data-slot="composer-host"] button[type="submit"]:not(:disabled):active {
+  transform: scale(0.94);
+}
+@keyframes odp-orb-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--odp-accent) 0%, transparent), 0 0 12px -2px color-mix(in srgb, var(--odp-accent) 55%, transparent); }
+  50%      { box-shadow: 0 0 0 5px color-mix(in srgb, var(--odp-accent) 18%, transparent), 0 0 22px 0 color-mix(in srgb, var(--odp-accent) 70%, transparent); }
+}
+
+/* Stop button while the agent works: a slow red heartbeat ring */
+[aria-label="Stop generation"] {
+  border-radius: 999px !important;
+  animation: odp-stop-pulse 1.6s ease-in-out infinite;
+}
+@keyframes odp-stop-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 108, 117, 0); }
+  50%      { box-shadow: 0 0 0 5px rgba(224, 108, 117, 0.22), 0 0 18px rgba(224, 108, 117, 0.45); }
+}
+
+/* ---------- Effort spillover: a soft pool of light under the box ---------- */
+[data-chat-composer-stack]::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -28px;
+  height: 90px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, color-mix(in srgb, var(--odp-accent) 26%, transparent), transparent 72%);
+  animation: odp-spill var(--odp-glow-speed) ease-in-out infinite;
+}
+@keyframes odp-spill {
+  0%, 100% { opacity: 0.55; transform: scaleX(0.96); }
+  50%      { opacity: 1;    transform: scaleX(1.04); }
+}
+
+/* ---------- Model picker: effort rows preview their colours ---------- */
+[data-effort-row][data-effort-level="Medium"] { color: #f2f4f8 !important; }
+[data-effort-row][data-effort-level="High"] { color: #8cc8ff !important; }
+[data-effort-row][data-effort-level="Extra High" i] { color: #e0b0ff !important; }
+[data-effort-row]:is([data-effort-level="Max"], [data-effort-level="Ultra"], [data-effort-level="Ultrathink"]) {
+  background-image: linear-gradient(90deg, #ff4d6d, #ffb84d, #f9f871, #4dff9e, #4dc9ff, #8a7dff, #ff4dd8, #ff4d6d);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: odp-rainbow-text 2s linear infinite;
+}
+[data-effort-row]:is([data-effort-level="Max"], [data-effort-level="Ultra"], [data-effort-level="Ultrathink"]) span {
+  color: transparent !important;
+}
+[data-effort-row]:is([data-effort-level="Max"], [data-effort-level="Ultra"], [data-effort-level="Ultrathink"]) svg {
+  color: #ffc6ef !important;
+}
